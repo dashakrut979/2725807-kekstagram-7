@@ -10,3 +10,5 @@ const isPalindrome = (string) => {
 
   return reversed === normalized;
 };
+checkStringLength('проверяемая строка', 20);
+isPalindrome('топот');

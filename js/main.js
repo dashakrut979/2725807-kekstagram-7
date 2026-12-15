@@ -18,9 +18,11 @@ const DESCRIPTIONS = [
 const getRandomInteger = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 const getRandomElement = (array) => array[getRandomInteger(0, array.length - 1)];
 
-const createComment = (id) => ({
-  id,
-  avatar: 'img/avatar-' + getRandomInteger(1, 6) + '.svg',
+let nextCommentId = 1;
+
+const createComment = () => ({
+  id: nextCommentId++,
+  avatar: `img/avatar-${getRandomInteger(1, 6)}.svg`,
   message: getRandomElement(MESSAGES),
   name: getRandomElement(NAMES)
 });
@@ -29,14 +31,14 @@ const createComments = () => {
   const count = getRandomInteger(0, 30);
   const comments = [];
   for (let i = 0; i < count; i++) {
-    comments.push(createComment(i + 1));
+    comments.push(createComment());
   }
   return comments;
 };
 
 const createPhoto = (id) => ({
   id,
-  url: 'photos/' + id + '.jpg',
+  url: `photos/${id}.jpg`,
   description: getRandomElement(DESCRIPTIONS),
   likes: getRandomInteger(15, 200),
   comments: createComments()
@@ -50,4 +52,4 @@ const createPhotos = () => {
   return photos;
 };
 
-const photos = createPhotos();
+createPhotos();
